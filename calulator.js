@@ -45,6 +45,7 @@ Object.entries(obj).forEach(([key, value]) => {
                 result.value = "=" ;
               }else {
                 calcul.value = calcul.value.slice(0 , lastIndex ) ;
+                result.value = "=" ;
               }        
   
     }
@@ -69,45 +70,61 @@ Object.entries(obj).forEach(([key, value]) => {
     }else if (key === "point"){
             const regex = /([^0-9]+$)|([0-9]+\.[0-9]*$)/ ;
             regex.test(calcul.value) ? calcul.value = calcul.value : calcul.value = calcul.value + ".";
-    }else if (key === "equal"){
+    }
+
+    
+    else if (key === "equal"){
     
             let list_cal = calcul.value.split(/(\+|\-|\*|\/|%)/);
 
 
                  function resultFinal(list_c){
                         const lengthList = list_c.length ;
-                        let i = 0 ;
+
+
+                        try {
+                                                    let i = 0 ;
 
                         while(i < lengthList){
-                            let operators = ["%" , "/" , "*" , "+" , "-"] ;
+                                let operators = ["%" , "/" , "*" , "+" , "-"] ;
 
-                            if (operators.includes(list_c[i])){
-                                 let x = Number(list_c[i-1]) ;
-                                let y = Number(list_c[i+1]) ;
-                                let res = null ;
-                                if (list_c[i] === "%"){
-                                   res = x % y ; 
-                                }else if (list_c[i] === "/"){
-                                         if (y === 0){
-                                            result.value = "divide by zero" ;
-                                            }else {
-                                                res = x / y;
-                                            } ;
-                                }else if (list_c[i] === "*"){
-                                    res = x * y;
-                                }else if (list_c[i] === "+"){
-                                    res = x + y;
-                                }else if (list_c[i] === "-"){
-                                    res = x - y ; 
+                                if (operators.includes(list_c[i])){
+                                    let x = Number(list_c[i-1]) ;
+                                    let y = Number(list_c[i+1]) ;
+                                    let res = null ;
+                                    if (list_c[i] === "%"){
+                                
+                                        if (y === 0){
+                                                throw new Error("0") ;
+                                                }else {
+                                                      res = x % y ; 
+                                                } ;
+
+                                    }else if (list_c[i] === "/"){
+                                            if (y === 0){
+                                                // handle the division by zero error
+                                                throw new Error("can't divide by zero") ;
+                                                }else {
+                                                    res = x / y;
+                                                } ;
+                                    }else if (list_c[i] === "*"){
+                                        res = x * y;
+                                    }else if (list_c[i] === "+"){
+                                        res = x + y;
+                                    }else if (list_c[i] === "-"){
+                                        res = x - y ; 
+                                    }
+                                    // replace the three first element to res
+                                    list_c.splice(i - 1, 3, res);
+                                        i = 0;
+                                }else{
+                                    i++ ;
                                 }
-                                // replace the three first element to res
-                                 list_c.splice(i - 1, 3, res);
-                                    i = 0;
-                            }else{
-                                i++ ;
                             }
+                            return list_c[0];
+                        }catch (error) {
+                            return error.message ;
                         }
-                        return list_c[0];
 
                     } 
 result.value = "="+ resultFinal(list_cal) ;
