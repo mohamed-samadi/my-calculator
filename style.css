@@ -1,0 +1,105 @@
+/* === GENERAL PAGE STYLE === */
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* === MAIN CALCULATOR CONTAINER === */
+main {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  width: 350px;
+  padding: 20px;
+}
+
+/* === DISPLAY (INPUT FIELD) === */
+#calcul , #result {
+  width: 100%;
+  height: 60px;
+  border: none;
+  outline: none;
+  background-color: #f3f3f3;
+  border-radius: 10px;
+  text-align: right;
+  font-size: 2rem;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+/* === BUTTONS GRID === */
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* === BUTTON STYLE === */
+.container input[type="button"] {
+  height: 60px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 10px;
+  background: #e8e8e8;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* === HOVER EFFECT === */
+.container input[type="button"]:hover {
+  background: #4a90e2;
+  color: white;
+}
+
+/* === OPERATOR BUTTONS === */
+#addition,
+#substruct,
+#multiply,
+#devide {
+  background: #ff9800;
+  color: white;
+}
+
+#addition:hover,
+#substruct:hover,
+#multiply:hover,
+#devide:hover {
+  background: #e68900;
+}
+
+/* === CLEAR AND DELETE === */
+#C {
+  background: #f44336;
+  color: white;
+}
+
+#C:hover {
+  background: #d32f2f;
+}
+
+#DEL {
+  background: #9c27b0;
+  color: white;
+}
+
+#DEL:hover {
+  background: #7b1fa2;
+}
+
+/* === EQUAL BUTTON === */
+#equal {
+  background: #4caf50;
+  color: white;
+}
+
+#equal:hover {
+  background: #388e3c;
+}
